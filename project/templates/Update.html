@@ -1,0 +1,71 @@
+{% extends 'Home.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .task{
+            margin-top: 3rem;
+        }
+        h2{
+            margin-left: 20px;
+            font-size: 30px;
+        
+        }
+        form{
+            width: 130%;
+            padding: 20px;
+            margin-left: 20px;
+            border-radius: 20px;
+            background-color: aquamarine;
+            color: red;
+        }
+        label{
+        font-weight: bolder;
+        font-size: 20px;
+        }
+        input:hover{
+         box-shadow: 0 3px 8px 0;   
+        }
+        input{
+            width: 98%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+        }
+        textarea{
+            width: 100%;
+            border: none;
+            border-radius: 10px;
+        }
+        textarea:hover{
+         box-shadow: 0 3px 8px 0;   
+        }
+        .btn{
+            background-color:orange;
+            margin-left:20rem;
+            margin-top: 10px;
+            padding:10px 15px;
+            border: none;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="task">
+        <h2>Add Tasks</h2>
+        <form method="POST">
+            {% csrf_token %}
+            <label for="">Topic :</label><br><br>
+            <input type="text" name="Topic" placeholder="Enter Topic" value="{{record.Topic}}" required><br><br>
+            <label for="">Description :</label><br><br>
+            <textarea cols="70" rows="10" name="Description" placeholder="Enter some thing about topic" value="{{record.Description}}"></textarea><br>
+            <button class="btn">Update Task</button>
+        </form>
+    </div>
+</body>
+</html>
+{% endblock %}

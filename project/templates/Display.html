@@ -1,0 +1,104 @@
+{% extends 'Home.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<style>
+    .table-container {
+        width: 60%;
+        padding: 20px;
+        border-radius: 12px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        overflow: hidden;
+        border-radius: 10px;
+        box-shadow: 0 5px 6px 2px ;
+    }
+
+    th {
+        background-color: #667eea;
+        color: white;
+        padding: 14px;
+        font-size: 16px;
+        letter-spacing: 0.5px;
+        text-align: center;
+    }
+
+    td {
+        padding: 12px;
+        text-align: center;
+        background-color: #f9f9f9;
+        border-bottom: 1px solid #e5e5e5;
+    }
+
+    tr:hover td {
+        background-color: #f1f1f1;
+    }
+
+    .action-btn {
+        padding: 6px 14px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        color: white;
+        font-size: 14px;
+        margin: 3px;
+        transition: 0.3s ease;
+    }
+
+    .complete-btn {
+        background-color: #28a745;
+    }
+
+    .complete-btn:hover {
+        background-color: #218838;
+    }
+
+    .incomplete-btn {
+        background-color: #dc3545;
+    }
+
+    .incomplete-btn:hover {
+        background-color: #c82333;
+    }
+    .a{
+        color: black;
+    }
+</style>
+</head>
+<body>
+    <div class="table-container">
+        <h1>Tasks View</h1>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>TOPIC</th>
+            <th>ACTIONS</th>
+        </tr>
+            {% for i in records %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td><a class="a" href="{% url 'Displayview' i.id %}">{{i.Topic}}</a></td>
+            <td>
+            <form method="POST" action="{% url 'delete' i.id %}">
+             {% csrf_token %}
+            <select name="status" onchange="this.form.submit()">
+                <option value="Incompleted">Incompleted</option>
+                <option value="Completed">Completed</option>
+            </select>
+            </form>
+            </td>
+
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+</body>
+</html>
+{% endblock %}

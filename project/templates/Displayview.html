@@ -1,0 +1,94 @@
+{% extends 'Home.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<style>
+    .table-container {
+        width: 60%;
+        padding: 20px;
+        border-radius: 12px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        overflow: hidden;
+        border-radius: 10px;
+        box-shadow: 0 5px 7px 1px;
+    }
+
+    th {
+        background-color: #667eea;
+        color: white;
+        padding: 14px;
+        font-size: 16px;
+        letter-spacing: 0.5px;
+        text-align: center;
+    }
+
+    td {
+        padding: 12px;
+        text-align: center;
+        background-color: #f9f9f9;
+        border-bottom: 1px solid #e5e5e5;
+    }
+
+    tr:hover td {
+        background-color: #f1f1f1;
+    }
+
+    .action-btn {
+        padding: 6px 14px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        color: white;
+        font-size: 14px;
+        margin: 3px;
+        transition: 0.3s ease;
+    }
+
+    .complete-btn {
+        background-color: #28a745;
+    }
+
+    .complete-btn:hover {
+        background-color: #218838;
+    }
+
+    .incomplete-btn {
+        background-color: #dc3545;
+    }
+
+    .incomplete-btn:hover {
+        background-color: #c82333;
+    }
+    a{
+        color:yellow;
+    }
+</style>
+</head>
+<body>
+    <div class="table-container">
+        <h1>Task View</h1>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>TOPIC</th>
+            <th>Description</th>
+        </tr>
+        <tr>
+            <td>{{record.id}}</td>
+            <td>{{record.Topic}}</td>
+            <td>{{record.Description}}</td>
+        </tr>
+    </table><br>
+    <button class="action-btn complete-btn"><a href="{% url 'update' record.id %}">Update</a></button>
+</div>
+</body>
+</html>
+{% endblock %}

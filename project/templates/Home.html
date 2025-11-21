@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do-List</title>
+    <style>
+        body{
+            margin: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color:antiquewhite;
+        }
+        .container{
+            display: flex;
+            gap: 4rem;
+        }
+        .child{
+            width: 20vw;
+            height: 100vh;
+            text-align: start;
+            padding-left: 10px;
+            background-color:cadetblue;
+            color:red;
+        }
+        .container1{
+            margin-top: 5rem;
+        }
+        .child1{
+            display: flex;
+            gap: 2rem;
+        }
+        .box{
+            height: 5%;
+            padding:25px 5rem;
+            border-radius: 10px;
+            background-color: cadetblue;
+        }
+        a{
+            text-decoration: none;
+            color:yellow;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+        <div class="child">
+            <h1><a style="color: red;" href="{% url 'Home' %}">Dashbord</a></h1>
+            <a href="{% url 'Register' %}"><h3>Add Task</h3></a>
+            <a href="{% url 'Display' %}"><h3>View Tasks</h3></a>
+        </div>
+        {% block content %}
+    <div class="container1">
+        <h1>Welcome To Dashbord</h1>
+        <div class="child1">
+        <span class="box">Total Tasks({{total_task}})</span>
+        <!-- <span class="box">Completed Tasks()</span> -->
+        <!-- <span class="box">Pending Tasks()</span> -->
+        </div>
+       
+    </div>
+</div>
+
+</body>
+</html>
+{% endblock %}
